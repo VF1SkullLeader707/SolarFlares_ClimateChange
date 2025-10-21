@@ -1,0 +1,200 @@
+:root{
+  --bg:#ffffff; --text:#0c1020; --muted:#45506c;
+  --card:#f5f7fb; --line:#e4e7ee; --accent:#b65a00;
+  --radius:16px;
+}
+.theme-dark{
+  --bg:#0b0e14; --text:#e6e8ee; --muted:#a9afc3;
+  --card:#151925; --line:#23283b; --accent:#ffd166;
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial,sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.6;
+}
+a{color:var(--accent)} .muted{color:var(--muted)} .small{font-size:.92rem}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem 1rem;border-radius:.5rem}
+
+/* header */
+.site-header{
+  position:sticky; top:0; z-index:10;
+  backdrop-filter:saturate(1.2) blur(8px);
+  background:color-mix(in oklab, var(--bg) 86%, transparent);
+  border-bottom:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.8rem 1rem .8rem 1.2rem;
+}
+.brand{display:flex; gap:.6rem; align-items:center}
+.logo{font-size:1.25rem}
+h1{font-size:1.15rem; margin:0}
+.nav{display:flex; gap:.8rem; align-items:center; flex-wrap:wrap}
+.nav a{text-decoration:none; color:var(--text); opacity:.9}
+.nav a:hover{opacity:1}
+#themeToggle{
+  padding:.7rem 1rem; border:1px solid var(--line); background:transparent;
+  color:var(--text); border-radius:.6rem; cursor:pointer
+}
+
+/* hero */
+.hero{
+  min-height:44vh; display:grid; place-items:center;
+  background:
+    linear-gradient(180deg, rgba(11,14,20,.5), rgba(11,14,20,.85)),
+    url("https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171.jpg") center/cover no-repeat;
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{text-align:center; padding:2.5rem 1rem 2.8rem}
+.hero h2{font-size:clamp(1.6rem,3.2vw,2.6rem); margin:.3rem 0 .4rem}
+.hero p{color:var(--muted); margin:0 0 1rem}
+.btn{
+  display:inline-block; padding:.7rem 1rem; border-radius:.7rem;
+  border:1px solid var(--line); background:var(--card); color:var(--text);
+  text-decoration:none; font-weight:600; cursor:pointer;
+}
+
+.credit{max-width:1080px;margin:.6rem auto 0;padding:0 1rem;color:var(--muted);font-size:.95rem}
+main{max-width:1080px; margin:0 auto; padding:1.25rem}
+.section-title{
+  margin:2rem 0 1rem;
+  border-left:6px solid var(--accent);
+  padding-left:.6rem;
+  font-size:clamp(1.2rem,2.6vw,1.6rem);
+}
+
+/* filters + cards */
+.filters{display:flex; gap:.5rem; flex-wrap:wrap; margin:.6rem 0 1rem}
+.chip{
+  padding:.7rem 1rem; border:1px solid var(--line); background:var(--card);
+  color:var(--text); border-radius:999px; cursor:pointer; font-size:.95rem;
+}
+.chip.is-active{outline:2px solid var(--accent)}
+.facts .grid{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.1rem}
+.card h3{margin-top:0; color:var(--accent)}
+.card ul{margin:.4rem 0 .2rem 1.1rem}
+
+/* tools */
+.tools .tool{margin:1rem 0}
+.calc .row, .tool .row{display:flex; gap:.6rem; align-items:center; flex-wrap:wrap}
+.calc input{
+  padding:.7rem 1rem; border:1px solid var(--line); background:var(--bg); color:var(--text);
+  border-radius:.6rem; min-width:240px;
+}
+.presets{margin:.5rem 0; display:flex; gap:.4rem; flex-wrap:wrap}
+.legend{border-collapse:collapse; margin-top:.4rem}
+.legend th,.legend td{border:1px solid var(--line); padding:.3rem .5rem; text-align:left}
+output{display:block; margin-top:.6rem; font-weight:600}
+
+/* SDO stacked screenshots */
+.sdo-stack{display:flex; flex-direction:column; gap:1rem}
+.sdo-stack .media{max-width:900px; margin-inline:auto}
+.media{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:.7rem; margin:1rem 0;
+}
+.media img{width:100%; height:auto; display:block; border-radius:.6rem; object-fit:contain}
+.media figcaption{font-size:.95rem; color:var(--muted); margin-top:.4rem}
+
+/* Tabs for AIA theater */
+.tabs{
+  display:flex; gap:.4rem; flex-wrap:wrap; margin:.4rem 0 .6rem;
+}
+.tab{
+  padding:.6rem .9rem; border:1px solid var(--line); background:var(--card);
+  color:var(--text); border-radius:999px; cursor:pointer; font-weight:600;
+}
+.tab.is-active{ outline:2px solid var(--accent); }
+
+/* gallery + lightbox */
+.gallery{margin-top:1rem}
+dialog#lightbox{width:min(92vw,1100px); border:none; padding:0; background:transparent}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#lightbox img{max-width:100%; height:auto; display:block; border-radius:.6rem}
+.lb-close{position:absolute; right:.4rem; top:.4rem; border:none; background:#0008; color:#fff; padding:.4rem .6rem; border-radius:.4rem; cursor:pointer}
+.lb-nav{display:flex; gap:.5rem; justify-content:center; margin:.4rem 0 0}
+.lb-nav button{padding:.7rem 1rem; border-radius:.5rem; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line); padding:1rem; text-align:center; color:var(--muted)}
+
+/* ---------- Enhancements & Mobile Polish (append) ---------- */
+
+/* small spacing var we can reuse */
+:root { --pad: 14px; }
+
+/* hero headline: keep white (you already have this),
+   add better line-height and slightly more flexible size */
+.hero .hero-inner h2 {
+  line-height: 1.2;
+  /* smoother scaling across devices */
+  font-size: clamp(1.6rem, 4vw + 1rem, 3rem);
+}
+
+/* nav already wraps; ensure small gaps when wrapped */
+.site-header .nav { gap: 8px; }
+
+/* Make AIA tabs horizontally scrollable on small screens */
+#\31 aiaTheater .tabs,     /* defensive escape; ignore if not needed */
+#aiaTheater .tabs {
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+#aiaTheater .tab {
+  scroll-snap-align: start;
+  min-width: 84px;
+}
+
+/* Ensure media fills width nicely (already set, but enforce radius) */
+.media img { width: 100%; height: auto; border-radius: 10px; }
+
+/* When actions are stacked, make buttons full-width and comfy */
+.row .btn,
+.row .chip { flex: 1 1 100%; }
+
+/* Live mock chart: keep it readable on phones */
+#live iframe {
+  width: 100%;
+  height: 420px;             /* ~phone-friendly height */
+  border-radius: 12px;
+}
+
+/* Toast (copy references) anchored above mobile bottom bars */
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  background: rgba(20,25,38,.95);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: #fff;
+  z-index: 1000;
+}
+
+/* Slightly tighter spacing & sizes on very small screens */
+@media (max-width: 480px) {
+  .section-title { font-size: 1.25rem; }
+  .site-header { padding: 8px var(--pad); }
+  main, section { padding: 18px var(--pad); }
+  .card { padding: 14px; }
+  .legend.small th, .legend.small td { padding: 6px 8px; }
+
+  /* Facts grid collapses further at narrow widths */
+  .facts .grid { gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+
+/* Improve tap targets a touch on mobile */
+button, .chip, .tab, .btn { min-height: 44px; }
+
+/* Keep hero headline white in both themes */
+.hero .hero-inner h2 {
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.45); /* subtle glow for contrast */
+}

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" class="theme-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar Flares — NASA SDO / NOAA SWPC</title>
+  <meta name="description" content="Accessible, interactive one-page explainer on solar flares with NASA/NOAA references.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">☀️</span>
+      <h1>Solar Flares</h1>
+    </div>
+    <nav class="nav" aria-label="Primary">
+      <a href="#facts">Facts</a>
+      <a href="#measure">How we measure</a>
+      <a href="#tools">Tools</a>
+      <a href="#live">Live</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#refs">References</a>
+      <button id="themeToggle" aria-pressed="true">Switch to Light</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <h2 id="hero-title">When the Sun erupts<br>The Earth absorbs</h2>
+      <p>Quick, accessible facts about solar flares and their global effects.</p>
+      <a href="#facts" class="btn">Jump to facts</a>
+    </div>
+  </section>
+  <p class="credit">
+    Image: NASA/SDO/AIA 171 Å (public domain).
+    <a href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noreferrer">Source</a>
+  </p>
+
+  <main id="main">
+    <!-- FACTS -->
+    <section id="facts" class="facts">
+      <h2 class="section-title">6 Fast Facts</h2>
+
+      <div class="filters" role="toolbar" aria-label="Filter facts">
+        <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="basics" aria-pressed="false">Basics</button>
+        <button class="chip" data-filter="impacts" aria-pressed="false">Impacts</button>
+        <button class="chip" data-filter="safety" aria-pressed="false">Safety</button>
+      </div>
+
+      <div class="grid" id="factsGrid">
+        <article class="card" data-tag="basics">
+          <h3>1) What is a flare?</h3>
+          <p>A solar flare is a sudden release of magnetic energy on the Sun that blasts electromagnetic radiation across the spectrum.</p>
+        </article>
+
+        <article class="card" data-tag="basics">
+          <h3>2) Strength classes</h3>
+          <p>Flares are labeled A, B, C, M, and X; each class is ~10× stronger than the previous. Big headlines usually mean <strong>X-class</strong> events.</p>
+        </article>
+
+        <article class="card" data-tag="basics">
+          <h3>3) Arrival times</h3>
+          <p>Flare radiation (X-ray/UV) hits Earth in ~8 minutes. If a CME follows, particles arrive hours–days later and can trigger geomagnetic storms.</p>
+        </article>
+
+        <article class="card" data-tag="impacts">
+          <h3>4) Global effects</h3>
+          <ul>
+            <li>HF radio blackouts on sunlit side</li>
+            <li>GPS accuracy errors (ionosphere)</li>
+            <li>Satellite drag increase in LEO</li>
+            <li>Polar flights may reroute</li>
+          </ul>
+        </article>
+
+        <article class="card" data-tag="basics">
+          <h3>5) Flares vs CMEs</h3>
+          <p>Flares = radiation spike. CMEs = giant plasma clouds. CMEs aimed at Earth can cause auroras and stress power grids.</p>
+        </article>
+
+        <article class="card" data-tag="safety">
+          <h3>6) Protection</h3>
+          <p>Atmosphere + magnetosphere protect people on the ground. Astronauts/satellites are most at risk → alerts help them shelter or re-orient.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW WE MEASURE -->
+    <section id="measure" class="measure">
+      <h2 class="section-title">How we measure solar flares</h2>
+      <p class="muted small">
+        NASA’s <strong>Solar Dynamics Observatory (SDO)</strong> shows where activity happens (AIA images, HMI magnetograms, EVE irradiance).
+        Flare <em>sizes</em> (A–B–C–M–X) come from <strong>NOAA GOES</strong> soft X-ray measurements (1–8 Å).
+      </p>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools" class="tools">
+      <h2 class="section-title">Interactive Tools</h2>
+
+      <!-- SDO stacked screenshots -->
+      <div class="tool card">
+        <h3>What is SDO?</h3>
+        <p class="muted small">
+          NASA’s <strong>Solar Dynamics Observatory (SDO)</strong> watches the Sun continuously. These screenshots show the spacecraft and its instruments.
+        </p>
+
+        <div class="sdo-stack">
+          <figure class="media">
+            <img src="assets/SDO_1.png" loading="lazy" decoding="async"
+                 alt="SDO spacecraft in a clean room during integration.">
+            <figcaption>
+              SDO spacecraft in clean room. Credit: NASA/GSFC (via eoPortal).
+              <a href="https://www.eoportal.org/satellite-missions/sdo" target="_blank" rel="noreferrer">Mission profile</a>
+            </figcaption>
+          </figure>
+
+          <figure class="media">
+            <img src="assets/SDO_2.png" loading="lazy" decoding="async"
+                 alt="Labeled SDO diagram with AIA, HMI, EVE, high gain antenna, and solar arrays.">
+            <figcaption>SDO instrument layout: AIA, HMI, EVE, HGA, solar arrays. Credit: NASA/GSFC.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- AIA Wavelength Theater -->
+      <div class="tool card" id="aiaTheater">
+        <h3>AIA Wavelength Theater</h3>
+        <p class="muted small">
+          Explore common SDO/AIA bands. Each band highlights different solar features. (Local images if available; otherwise the latest from NASA.)
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="AIA wavelengths">
+          <button class="tab is-active" role="tab" aria-selected="true" data-wave="0171">171 Å</button>
+          <button class="tab" role="tab" aria-selected="false" data-wave="0193">193 Å</button>
+          <button class="tab" role="tab" aria-selected="false" data-wave="0211">211 Å</button>
+          <button class="tab" role="tab" aria-selected="false" data-wave="0304">304 Å</button>
+          <button class="tab" role="tab" aria-selected="false" data-wave="0131">131 Å</button>
+        </div>
+
+        <figure class="media">
+          <img
+            id="aiaView"
+            loading="lazy" decoding="async"
+            src="assets/aia/aia_0171.jpg"
+            alt="SDO/AIA 171 Å image of the Sun."
+            data-caption="AIA 171 Å: quiet corona & coronal loops."
+            role="button" tabindex="0">
+          <figcaption id="aiaCaption">AIA 171 Å: quiet corona & coronal loops.</figcaption>
+        </figure>
+
+        <div class="row">
+          <a class="btn" href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noreferrer">Open Latest at NASA</a>
+          <a class="btn" href="https://umbra.nascom.nasa.gov/images/latest.html" target="_blank" rel="noreferrer">Open Latest at SDAC</a>
+        </div>
+      </div>
+
+      <!-- Flare Class Calculator -->
+      <div class="tool card">
+        <h3>Flare Class Calculator</h3>
+        <p class="muted small">
+          The GOES weather satellites continuously measure the Sun’s soft X-ray flux in the
+          <strong>1–8 Å</strong> band. By convention, the peak flux of a flare is mapped to a
+          class: <strong>A, B, C, M, X</strong>, where each letter is ~10× stronger than the last.
+          This calculator converts a peak X-ray flux (in W/m²) to its flare class (e.g., M3.2, X1.0).
+          Source: <a href="https://www.swpc.noaa.gov/products/goes-x-ray-flux" target="_blank" rel="noreferrer">NOAA GOES X-ray Flux</a>.
+        </p>
+
+        <details class="small" style="margin:.25rem 0 .5rem">
+          <summary><strong>How to use</strong></summary>
+          <ul style="margin:.4rem 0 0 1.1rem">
+            <li>Open the NOAA GOES X-ray Flux plot and find the <em>peak</em> value on the 1–8 Å curve.</li>
+            <li>Enter the peak in scientific or decimal form (e.g., <code>3.2e-5</code> or <code>0.000032</code>).</li>
+            <li>Click <em>Classify</em> or use the presets to auto-fill common values.</li>
+          </ul>
+          <p style="margin:.4rem 0 0" class="muted">
+            Thresholds: A (&lt;1×10⁻⁷), B (1×10⁻⁷–&lt;1×10⁻⁶), C (1×10⁻⁶–&lt;1×10⁻⁵),
+            M (1×10⁻⁵–&lt;1×10⁻⁴), X (≥1×10⁻⁴) W/m².
+          </p>
+        </details>
+
+        <form id="calcForm" class="calc">
+          <label for="flux">Peak 1–8 Å X-ray flux (W/m²)</label>
+          <div class="row">
+            <input id="flux" name="flux" type="text" inputmode="decimal" placeholder="e.g., 3.2e-5 or 0.000032" required>
+            <button type="submit" class="btn">Classify</button>
+          </div>
+
+          <h4 id="presetLabel" class="sr-only">Quick examples</h4>
+          <div class="presets" role="group" aria-labelledby="presetLabel">
+            <button type="button" class="chip ex" data-val="1e-6">C1</button>
+            <button type="button" class="chip ex" data-val="5e-6">C5</button>
+            <button type="button" class="chip ex" data-val="1e-5">M1</button>
+            <button type="button" class="chip ex" data-val="3.2e-5">M3.2</button>
+            <button type="button" class="chip ex" data-val="1e-4">X1</button>
+            <button type="button" class="chip ex" data-val="2.5e-4">X2.5</button>
+          </div>
+
+          <table class="legend small" aria-label="GOES class thresholds">
+            <tr><th>Class</th><th>Flux range (W/m²)</th></tr>
+            <tr><td>A</td><td>&lt; 1×10⁻⁷</td></tr>
+            <tr><td>B</td><td>1×10⁻⁷ – &lt; 1×10⁻⁶</td></tr>
+            <tr><td>C</td><td>1×10⁻⁶ – &lt; 1×10⁻⁵</td></tr>
+            <tr><td>M</td><td>1×10⁻⁵ – &lt; 1×10⁻⁴</td></tr>
+            <tr><td>X</td><td>≥ 1×10⁻⁴</td></tr>
+          </table>
+          <output id="calcOut" aria-live="polite"></output>
+        </form>
+      </div>
+
+      <!-- CME Travel-Time Estimator -->
+      <div class="tool card">
+        <h3>CME Travel-Time Estimator</h3>
+        <p class="muted small">Estimate hours to Earth for a CME (~1 AU) given speed.</p>
+        <form id="cmeForm" class="calc">
+          <label for="cmeSpeed">CME speed (km/s)</label>
+          <div class="row">
+            <input id="cmeSpeed" type="number" min="100" max="4000" step="50" placeholder="e.g., 1200">
+            <button type="submit" class="btn">Estimate</button>
+          </div>
+          <div class="presets">
+            <button type="button" class="chip cme" data-val="600">Slow (600)</button>
+            <button type="button" class="chip cme" data-val="1000">Average (1000)</button>
+            <button type="button" class="chip cme" data-val="2000">Fast (2000)</button>
+          </div>
+          <output id="cmeOut" aria-live="polite"></output>
+        </form>
+      </div>
+    </section>
+
+    <!-- LIVE GOES (mock iframe) -->
+    <section id="live" class="tools">
+      <h2 class="section-title">Live GOES X-ray Monitor</h2>
+      <p class="muted small">
+        NOAA’s GOES satellites measure the Sun’s soft X-ray flux (1–8 Å). Peaks map to flare classes A–B–C–M–X.
+        This mock chart mimics the official plot and is great for demos; you can open the real SWPC chart too.
+      </p>
+
+      <div class="tool card">
+        <iframe
+          src="assets/mock_goes_flux.html"
+          title="Mock GOES X-ray Flux (simulated)"
+          style="width:100%;height:520px;border:0;border-radius:12px;overflow:hidden"
+          loading="lazy"></iframe>
+
+        <div class="row" style="margin-top:.75rem">
+          <a class="btn" href="https://www.swpc.noaa.gov/products/goes-x-ray-flux" target="_blank" rel="noreferrer">
+            Open real SWPC plot
+          </a>
+          <a class="btn" href="#calcForm">Jump to calculator</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="quiz">
+      <h2 class="section-title">Quick Quiz</h2>
+      <form id="quizForm" class="card">
+        <fieldset>
+          <legend>1) Which class is stronger than M5?</legend>
+          <label><input type="radio" name="q1" value="A"> A9</label>
+          <label><input type="radio" name="q1" value="C"> C7</label>
+          <label><input type="radio" name="q1" value="M"> M3</label>
+          <label><input type="radio" name="q1" value="X"> X1</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2) Flare radiation affects Earth in about…</legend>
+          <label><input type="radio" name="q2" value="8m"> 8 minutes</label>
+          <label><input type="radio" name="q2" value="8h"> 8 hours</label>
+          <label><input type="radio" name="q2" value="2d"> 2 days</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3) What mainly causes auroras after big eruptions?</legend>
+          <label><input type="radio" name="q3" value="flare"> The flare’s X-rays</label>
+          <label><input type="radio" name="q3" value="cme"> A coronal mass ejection</label>
+        </fieldset>
+
+        <button type="submit" class="btn">Check answers</button>
+        <output id="quizOut" aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="refs" class="refs" aria-labelledby="refs-title">
+      <h2 id="refs-title" class="section-title">References</h2>
+      <div class="refs-actions">
+        <button id="copyRefs" class="btn" type="button">Copy references</button>
+        <span id="copyToast" role="status" class="toast" aria-live="polite" hidden>Copied!</span>
+      </div>
+      <ol id="refsList">
+        <li><a href="https://science.nasa.gov/sun/solar-flares/" target="_blank" rel="noreferrer">NASA Heliophysics — Solar Flares overview</a>.</li>
+        <li><a href="https://www.swpc.noaa.gov/noaa-scales-explanation" target="_blank" rel="noreferrer">NOAA SWPC — G-R-S scales explained</a>.</li>
+        <li><a href="https://sdo.gsfc.nasa.gov/" target="_blank" rel="noreferrer">NASA SDO Mission — Data & imagery (AIA/HMI/EVE)</a>.</li>
+        <li><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noreferrer">NOAA SWPC — Homepage & products</a>.</li>
+        <li><a href="https://www.swpc.noaa.gov/products/goes-x-ray-flux" target="_blank" rel="noreferrer">NOAA SWPC — GOES X-ray Flux (flare classification)</a>.</li>
+        <li><a href="https://www.eoportal.org/satellite-missions/sdo" target="_blank" rel="noreferrer">ESA eoPortal — Solar Dynamics Observatory mission profile</a>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Team Solar • Built for CSC 317 • <a href="#top" id="backToTop">Back to top</a></p>
+  </footer>
+
+  <!-- Lightbox modal -->
+  <dialog id="lightbox" aria-label="Image preview">
+    <button id="lbClose" class="lb-close" aria-label="Close">✕</button>
+    <!-- 1×1 transparent GIF so img always has a src -->
+    <img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+    <p id="lbCap" class="muted"></p>
+    <div class="lb-nav">
+      <button id="lbPrev" aria-label="Previous image">←</button>
+      <button id="lbNext" aria-label="Next image">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
